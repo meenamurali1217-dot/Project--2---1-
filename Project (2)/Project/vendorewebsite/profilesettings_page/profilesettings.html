@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Account Settings | Vendor Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./profilesettings.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon" style="background: #27ae60; color: white;">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="user-text">
+            <strong>Elite Decorators</strong> <br>
+            <span>Verified Vendor</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Business Center</h4>
+        <a href="../home_page/index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="../services_page/services.html"><i class="fa-solid fa-list"></i> My Services</a>
+        <a href="../booking_page/booking.html"><i class="fa-solid fa-calendar-check"></i> Bookings <span class="badge warning" style="margin-left:auto;">3</span></a>
+        <a href="../messages_page/messages.html"><i class="fa-solid fa-message"></i> Messages</a>
+
+        <h4>Finance & Growth</h4>
+        <a href="../earnings_page/earnings.html"><i class="fa-solid fa-wallet"></i> Earnings & Payouts</a>
+        <a href="../Reviews_page/reviews.html"><i class="fa-solid fa-star"></i> Reviews</a>
+        <h4>Account</h4>
+        <a href="./profilesettings.html" class="active-link"><i class="fa-solid fa-gear"></i> Profile Settings</a>
+        <a href="../../event-nest/Signup/signup.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="Logo" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search settings...">
+    </div>
+
+    <nav class="desktop-nav">
+      <a href="../home_page/index.html" class="option" >Dashboard</a>
+      <a href="../services_page/services.html" class="option">My Services</a>
+      <a href="../earnings_page/earnings.html" class="option">Earnings</a>
+      <a href="../profile_page/profile.html" class="option">Profile</a>
+    </nav>
+    
+    <div class="auth">
+      <button class="register" style="background-color: #333;"><i class="fa-solid fa-briefcase"></i> Vendor Portal</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+      
+      <div class="admin-header">
+          <div>
+              <h1>Account Settings</h1>
+              <p>Manage your business details, banking info, and security preferences.</p>
+          </div>
+          <div class="action-buttons">
+              <button class="glass-btn" onclick="location.reload()"><i class="fa-solid fa-rotate-left"></i> Cancel</button>
+              <button class="glass-btn primary" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+          </div>
+      </div>
+
+      <div class="settings-grid">
+          
+          <div class="left-column">
+              
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-store"></i> Business Profile</h2>
+                  </div>
+                  
+                  <div class="profile-upload-section">
+                      <div class="profile-preview">
+                          <img src="https://st.focusedcollection.com/16372974/i/1800/focused_211235948-stock-photo-front-view-portrait-man-casual.jpg" id="profileImage" alt="Business Logo">
+                          <label for="fileUpload" class="camera-btn"><i class="fa-solid fa-camera"></i></label>
+                          <input type="file" id="fileUpload" hidden onchange="previewImage(event)">
+                      </div>
+                      <div class="upload-text">
+                          <strong>Business Logo</strong>
+                          <p>Recommended size: 300x300px. Max 2MB.</p>
+                      </div>
+                  </div>
+
+                  <form class="settings-form">
+                      <div class="form-group">
+                          <label>Business Name</label>
+                          <input type="text" value="Elite Decorators" class="form-input">
+                      </div>
+                      <div class="form-row">
+                          <div class="form-group">
+                              <label>Contact Person</label>
+                              <input type="text" value="Rohan Sharma" class="form-input">
+                          </div>
+                          <div class="form-group">
+                              <label>Phone Number</label>
+                              <input type="tel" value="+91 98765 43210" class="form-input">
+                          </div>
+                      </div>
+                      <div class="form-group">
+                          <label>Business Email</label>
+                          <input type="email" value="contact@elitedecor.com" class="form-input">
+                      </div>
+                      <div class="form-group">
+                          <label>Office Address</label>
+                          <textarea class="form-input" rows="3">Shop No. 4, Andheri West, Mumbai, Maharashtra 400053</textarea>
+                      </div>
+                  </form>
+              </div>
+
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-building-columns"></i> Banking Details</h2>
+                  </div>
+                  <form class="settings-form">
+                      <div class="form-group">
+                          <label>Account Holder Name</label>
+                          <input type="text" value="Elite Decorators Pvt Ltd" class="form-input">
+                      </div>
+                      <div class="form-row">
+                          <div class="form-group">
+                              <label>Bank Name</label>
+                              <input type="text" value="HDFC Bank" class="form-input">
+                          </div>
+                          <div class="form-group">
+                              <label>IFSC Code</label>
+                              <input type="text" value="HDFC0001234" class="form-input">
+                          </div>
+                      </div>
+                      <div class="form-group">
+                          <label>Account Number</label>
+                          <input type="password" value="123456789012" class="form-input">
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>Enable Auto-Withdrawal</strong>
+                              <p>Automatically transfer earnings every Monday.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox" checked>
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                  </form>
+              </div>
+
+          </div>
+
+          <div class="right-column">
+              
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-shield-halved"></i> Login & Security</h2>
+                  </div>
+                  <form class="settings-form">
+                      <div class="form-group">
+                          <label>Current Password</label>
+                          <input type="password" placeholder="••••••••" class="form-input">
+                      </div>
+                      <div class="form-group">
+                          <label>New Password</label>
+                          <input type="password" placeholder="New password" class="form-input">
+                      </div>
+                      <div class="form-group">
+                          <label>Confirm Password</label>
+                          <input type="password" placeholder="Confirm new password" class="form-input">
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>Two-Factor Auth (2FA)</strong>
+                              <p>Secure account via SMS OTP.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox">
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                  </form>
+              </div>
+
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-bell"></i> Notifications</h2>
+                  </div>
+                  <div class="toggle-list">
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>New Booking Requests</strong>
+                              <p>Email me when a user books.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox" checked>
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>Customer Messages</strong>
+                              <p>Notify on new chat messages.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox" checked>
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>Marketing Emails</strong>
+                              <p>Receive tips to grow business.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox">
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="card settings-card danger-zone">
+                  <div class="card-header">
+                      <h2 class="text-red"><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</h2>
+                  </div>
+                  <p class="danger-text">Deactivating your account will hide your services from users. You can reactivate anytime.</p>
+                  <button class="glass-btn btn-danger">Deactivate Account</button>
+              </div>
+
+          </div>
+
+      </div>
+
+  </main>
+
+  <footer>
+        <div class="footer-col">
+            CMR college <br>  
+            Kandlakoya<br>
+            Medchel Telangana
+        </div>
+        <div class="footer-col end">
+            Tel: 08965436 <br>
+            Ph.no:91 8976564390<br>
+            info@eventnest.com
+        </div>
+        <div class="footer-col end">
+            ©2035 by EventNest. <br>
+            Powered and secured by FireWall
+        </div>
+        <div class="footer-col" id="last">
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+            </div> 
+            <br>
+            <button id="down"><a href="../booking_page/booking.html" id="no">Bookings</a></button>
+        </div>
+    </footer>
+
+  <script src="./profilesettings.js"></script>
+</body>
+</html>

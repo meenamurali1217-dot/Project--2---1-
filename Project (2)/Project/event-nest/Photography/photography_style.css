@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- GLOBAL RESET --- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #334155;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   MASTER NAVBAR STYLES
+   ========================================= */
+/* .navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 20px; background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+}
+.menu-btn { font-size: 24px; background: none; border: none; cursor: pointer; color: #333; }
+.logo img { vertical-align: middle; }
+.search-box { position: relative; }
+.search-box input {
+    padding: 8px 14px; padding-left: 35px; border-radius: 20px; border: 1px solid #ccc; width: 250px;
+}
+.search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #888; }
+nav { display: flex; gap: 15px; }
+nav .option { text-decoration: none; color: #333; font-weight: 500; }
+nav .option:hover { color: #2196f3; }
+.auth button { padding: 8px 15px; border-radius: 5px; border: none; cursor: pointer; }
+.login { background: #eee; margin-right: 5px; }
+.login a { text-decoration: none; color: black; }
+.register { background: #2196f3; color: white; }
+.register a { text-decoration: none; color: white; } */
+
+/* =========================================
+   MASTER SIDEBAR STYLES
+   ========================================= */
+/* #overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 1001;
+}
+#sidebar {
+    position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: #ffffff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2); transition: 0.3s ease; z-index: 1002; overflow-y: auto;
+}
+.sidebar-header {
+    display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #232f3e; color: white;
+}
+.user-info { display: flex; align-items: center; gap: 10px; }
+.user-icon {
+    width: 40px; height: 40px; background: white; color: #232f3e; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.close-btn { cursor: pointer; font-size: 20px; }
+.sidebar-content { padding: 15px; }
+.sidebar-content h4 { margin: 15px 0 10px; color: #333; border-bottom: 1px solid #eee; }
+.sidebar-content a { display: block; padding: 10px; text-decoration: none; color: #444; }
+.sidebar-content a:hover { color: #2196f3; background: #f0f8ff; } */
+
+/* =========================================
+   PHOTOGRAPHY PAGE STYLES
+   ========================================= */
+
+/* Hero Banner */
+.photo-hero {
+    /* High quality camera lens/photographer image */
+    background: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    padding: 100px;
+}
+.photo-hero h1 { font-size: 40px; margin-bottom: 10px; text-shadow: 0 2px 5px rgba(0,0,0,0.7); }
+.photo-hero p { font-size: 18px; font-weight: 300; }
+
+/* Filters */
+.filters {
+    padding: 0 5%; margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;
+}
+.filters select {
+    padding: 10px 20px; border: 1px solid #ddd; border-radius: 30px; background: white; cursor: pointer; outline: none;
+}
+
+/* Vendor Grid */
+.vendor-list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; padding: 0 5% 50px;
+}
+
+/* Card Style */
+.vendor-card {
+    background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s;
+    border: 1px solid #f1f1f1;
+}
+.vendor-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+.card-img { position: relative; height: 220px; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.badge {
+    position: absolute; top: 15px; left: 15px; background: #ff9800; color: white; padding: 5px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase;
+}
+.badge.premium { background: #e91e63; }
+
+.card-info { padding: 25px; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+.head h3 { margin: 0; font-size: 20px; color: #333; }
+.head .rating { background: #4caf50; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+
+.location { font-size: 13px; color: #777; margin-bottom: 15px; }
+
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.tags span { background: #f0f4f8; color: #555; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+
+/* Offerings List */
+.offerings { background: #fdfdfd; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px dashed #e0e0e0; }
+.offerings strong { display: block; font-size: 13px; margin-bottom: 8px; color: #333; }
+.offerings ul { list-style: none; padding: 0; margin: 0; }
+.offerings li { font-size: 12px; color: #666; margin-bottom: 5px; }
+.offerings li i { color: #2196f3; margin-right: 8px; width: 15px; text-align: center;}
+
+/* Pricing */
+.pricing { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #eee; padding-top: 15px; }
+.cost .label { display: block; font-size: 11px; color: #999; text-transform: uppercase; }
+.cost strong { font-size: 22px; color: #333; }
+
+.book-btn { background: #2196f3; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.3s; }
+.book-btn:hover { background: #1976d2; }
+.book-btn a { text-decoration: none; color: white; }
+
+/* =========================================
+   MASTER FOOTER STYLES
+   ========================================= */
+/* footer {
+    background-color: black; color: white; display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; line-height: 25px; padding: 80px 5%; margin-top: 50px;
+}
+footer .end { border-left: 1px solid rgba(255,255,255,0.3); padding-left: 25px; }
+footer #last { margin-left: 50px; padding-left: 50px; }
+
+.social-icons a { margin: 0 5px; color: white; font-size: 20px; transition: 0.3s; }
+.social-icons a:hover { color: #2196f3; }
+
+#down { text-align: center; border: 1px solid white; padding: 10px 40px; margin-top: 25px; background-color: white; cursor: pointer; }
+#down a { text-decoration: none; color: black; font-weight: bold; } */
+
+@media (max-width: 992px) {
+    /* .navbar nav { display: none; } */
+    footer { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .vendor-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    /* .navbar { flex-direction: column; gap: 15px; }
+    .search-box input { width: 100%; } */
+    footer { grid-template-columns: 1fr; text-align: center; }
+    footer .end { border-left: none; padding-left: 0; }
+    footer #last { margin-left: 0; padding-left: 0; }
+}

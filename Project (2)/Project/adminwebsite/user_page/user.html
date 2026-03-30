@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Users | Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./user.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon" style="background: #e74c3c; color: white;">🛡️</div>
+          <div class="user-text">
+            <strong>Administrator</strong> <br>
+            <span>System Owner</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Management</h4>
+        <a href="../admin_dashboard/index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#" class="active-link"><i class="fa-solid fa-users"></i> Manage Users</a>
+        <a href="../vendormanagement_page/vendormanagement.html"><i class="fa-solid fa-store"></i> Manage Vendors</a>
+        <a href="../booking_page/booking.html"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+
+        <h4>Analytics & Finance</h4>
+        <a href="../revenue_page/revenue.html"><i class="fa-solid fa-chart-line"></i> Revenue Reports</a>
+
+        <h4>System</h4>
+        <a href="../setting_page/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="../../event-nest/Signup/signup.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="Logo" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="userSearch" placeholder="Search user name, email or ID..." onkeyup="searchUserTable()">
+    </div>
+
+    <nav class="desktop-nav">
+      <a href="../admin_dashboard/index.html" class="option">Dashboard</a>
+      <a href="../vendormanagement_page/vendormanagement.html" class="option">Vendors</a>
+      <a href="#" class="option" style="color:#2196f3;">Users</a>
+      <a href="../booking_page/booking.html" class="option">Booking</a>
+    </nav>
+    
+    <div class="auth">
+      <button class="register" style="background-color: #333;"><i class="fa-solid fa-shield-halved"></i> Admin Panel</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+      
+      <div class="admin-header">
+          <div>
+              <h1>User Management</h1>
+              <p>Monitor customer activity, booking history, and account status.</p>
+          </div>
+          <button class="primary-btn theme-btn" onclick="openUserModal()"><i class="fa-solid fa-user-plus"></i> Add New User</button>
+      </div>
+
+      <section class="stats-row">
+          <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+              <div class="stat-info">
+                  <h3>8,540</h3>
+                  <p>Total Registered</p>
+              </div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+              <div class="stat-info">
+                  <h3>125</h3>
+                  <p>New (This Week)</p>
+              </div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-icon orange"><i class="fa-solid fa-calendar-day"></i></div>
+              <div class="stat-info">
+                  <h3>450</h3>
+                  <p>Active Bookings</p>
+              </div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-ban"></i></div>
+              <div class="stat-info">
+                  <h3>12</h3>
+                  <p>Blocked Users</p>
+              </div>
+          </div>
+      </section>
+
+      <section class="vendor-table-section">
+          
+          <div class="card table-card full-width-card">
+              <div class="card-header">
+                  <h2>Registered Customers</h2>
+                  <div class="table-actions">
+                      <select class="filter-select">
+                          <option>Filter by Status</option>
+                          <option>Active</option>
+                          <option>Inactive</option>
+                          <option>Blocked</option>
+                      </select>
+                      <select class="filter-select">
+                          <option>Sort By</option>
+                          <option>Newest First</option>
+                          <option>Highest Spenders</option>
+                          <option>Most Bookings</option>
+                      </select>
+                      <button class="icon-btn-bordered"><i class="fa-solid fa-download"></i> Export CSV</button>
+                  </div>
+              </div>
+
+              <div class="table-responsive">
+                  <table id="userTable">
+                      <thead>
+                          <tr>
+                              <th>User Details</th>
+                              <th>Contact</th>
+                              <th>Joined Date</th>
+                              <th>Bookings</th>
+                              <th>Total Spent</th>
+                              <th>Status</th>
+                              <th>Actions</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <tr>
+                              <td>
+                                  <div class="vendor-cell">
+                                      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                                      <div>
+                                          <strong>Amit Verma</strong><br>
+                                          <small>ID: #U-8821</small>
+                                      </div>
+                                  </div>
+                              </td>
+                              <td>amit.v@gmail.com<br><small>+91 98765 43210</small></td>
+                              <td>Jan 10, 2024</td>
+                              <td>5</td>
+                              <td>₹2.5L</td>
+                              <td><span class="status completed">Active</span></td>
+                              <td>
+                                  <div class="action-buttons">
+                                      <button class="icon-btn edit" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                                      <button class="icon-btn delete" title="Block User" onclick="toggleUserStatus(this)"><i class="fa-solid fa-ban"></i></button>
+                                  </div>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>
+                                  <div class="vendor-cell">
+                                      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                                      <div>
+                                          <strong>Sneha Roy</strong><br>
+                                          <small>ID: #U-8822</small>
+                                      </div>
+                                  </div>
+                              </td>
+                              <td>sneha.roy@yahoo.com<br><small>+91 88776 65544</small></td>
+                              <td>Feb 14, 2024</td>
+                              <td>2</td>
+                              <td>₹85k</td>
+                              <td><span class="status completed">Active</span></td>
+                              <td>
+                                  <div class="action-buttons">
+                                      <button class="icon-btn edit" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                                      <button class="icon-btn delete" title="Block User" onclick="toggleUserStatus(this)"><i class="fa-solid fa-ban"></i></button>
+                                  </div>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>
+                                  <div class="vendor-cell">
+                                      <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="User">
+                                      <div>
+                                          <strong>Rahul Kumar</strong><br>
+                                          <small>ID: #U-8823</small>
+                                      </div>
+                                  </div>
+                              </td>
+                              <td>rahul.k12@gmail.com<br><small>+91 77665 54433</small></td>
+                              <td>Mar 05, 2024</td>
+                              <td>0</td>
+                              <td>₹0</td>
+                              <td><span class="status pending">Inactive</span></td>
+                              <td>
+                                  <div class="action-buttons">
+                                      <button class="icon-btn edit" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                                      <button class="icon-btn delete" title="Block User" onclick="toggleUserStatus(this)"><i class="fa-solid fa-ban"></i></button>
+                                  </div>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>
+                                  <div class="vendor-cell">
+                                      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User">
+                                      <div>
+                                          <strong>Priya Singh</strong><br>
+                                          <small>ID: #U-8824</small>
+                                      </div>
+                                  </div>
+                              </td>
+                              <td>priya.s@outlook.com<br><small>+91 99887 76655</small></td>
+                              <td>Apr 20, 2024</td>
+                              <td>8</td>
+                              <td>₹4.2L</td>
+                              <td><span class="status canceled">Blocked</span></td>
+                              <td>
+                                  <div class="action-buttons">
+                                      <button class="icon-btn edit" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                                      <button class="icon-btn approve" title="Unblock User" onclick="toggleUserStatus(this)"><i class="fa-solid fa-unlock"></i></button>
+                                  </div>
+                              </td>
+                          </tr>
+
+                          <tr>
+                              <td>
+                                  <div class="vendor-cell">
+                                      <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="User">
+                                      <div>
+                                          <strong>Vikram Das</strong><br>
+                                          <small>ID: #U-8825</small>
+                                      </div>
+                                  </div>
+                              </td>
+                              <td>vikram.d@gmail.com<br><small>+91 66554 43322</small></td>
+                              <td>May 11, 2024</td>
+                              <td>1</td>
+                              <td>₹15k</td>
+                              <td><span class="status completed">Active</span></td>
+                              <td>
+                                  <div class="action-buttons">
+                                      <button class="icon-btn edit" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                                      <button class="icon-btn delete" title="Block User" onclick="toggleUserStatus(this)"><i class="fa-solid fa-ban"></i></button>
+                                  </div>
+                              </td>
+                          </tr>
+
+                      </tbody>
+                  </table>
+              </div>
+              
+              <div class="table-footer">
+                  <p>Showing 1 to 5 of 8,540 entries</p>
+                  <div class="pagination">
+                      <button>Previous</button>
+                      <button class="active">1</button>
+                      <button>2</button>
+                      <button>3</button>
+                      <button>Next</button>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+  </main>
+
+  <div id="user-modal" class="modal-overlay">
+      <div class="modal-card">
+          <div class="modal-header">
+              <h2><i class="fa-solid fa-user-plus"></i> Add New User</h2>
+              <span class="close-modal-btn" onclick="closeUserModal()">&times;</span>
+          </div>
+          
+          <form id="add-user-form">
+              <div class="form-grid">
+                  <div class="form-group full-width">
+                      <label>Full Name</label>
+                      <input type="text" id="u-name" placeholder="e.g. John Doe" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Email Address</label>
+                      <input type="email" id="u-email" placeholder="john@email.com" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Phone Number</label>
+                      <input type="tel" id="u-phone" placeholder="+91 99999 99999" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>City / Location</label>
+                      <input type="text" id="u-location" placeholder="e.g. Hyderabad" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Account Status</label>
+                      <select id="u-status">
+                          <option value="Active">Active</option>
+                          <option value="Inactive">Inactive</option>
+                      </select>
+                  </div>
+
+                  <div class="form-group full-width">
+                      <label>Profile Picture</label>
+                      <div class="file-upload-wrapper">
+                          <input type="file" id="user-img-input" accept="image/*" onchange="previewUserImage()">
+                          <div class="upload-box">
+                              <i class="fa-solid fa-cloud-arrow-up"></i>
+                              <p>Click to upload image</p>
+                          </div>
+                      </div>
+                      <div id="image-preview-container" class="preview-grid"></div>
+                  </div>
+              </div>
+
+              <div class="modal-footer">
+                  <button type="button" class="btn-cancel" onclick="closeUserModal()">Cancel</button>
+                  <button type="submit" class="btn-save">Save User</button>
+              </div>
+          </form>
+      </div>
+  </div>
+
+  <footer>
+        <div class="footer-col">
+            CMR college <br>  
+            Kandlakoya<br>
+            Medchel Telangana
+        </div>
+        <div class="footer-col end">
+            Tel: 08965436 <br>
+            Ph.no:91 8976564390<br>
+            info@eventnest.com
+        </div>
+        <div class="footer-col end">
+            ©2035 by EventNest. <br>
+            Powered and secured by FireWall
+        </div>
+        <div class="footer-col" id="last">
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+            </div> 
+            <br>
+            <button id="down"><a href="../booking_page/booking.html" id="no">Bookings</a></button>
+        </div>
+    </footer>
+
+  <script src="user.js"></script>
+</body>
+</html>

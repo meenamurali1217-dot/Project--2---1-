@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vendor List | EventNest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./vendor_style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+
+  
+  <header class="navbar">
+
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon">👤</div>
+          <div class="user-text">
+            <strong>Hello, Welcome</strong> <br>
+            <span id="sidebar-username">Rahul</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Trending</h4>
+        <a href="../Services/services_page.html">Best vendors</a>
+        <a href="../Services/services_page.html">Popular Events</a>
+
+        <h4>Event Categories</h4>
+        <a href="../Wedding/wedding_page.html">Weddings</a>
+        <a href="../Corporate/corporate.html">Corporate Events</a>
+        <a href="../Birthday/birthday_page.html">Birthdays</a>
+        <a href="../Privet-Parties/privet_page.html">Private Parties</a>
+
+        <h4>Account</h4>
+        <a href="../User-Dashboard/user_page.html">Your account</a>
+        
+        <div id="sidebar-logged-in">
+            <a href="#" class="logout-link" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <div id="sidebar-logged-out" style="display: none;">
+            <a href="../Signup/signup.html">Login</a>
+            <a href="../Signup/signup.html">Register</a>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search services...">
+    </div>
+
+    <nav>
+      <a href="../Home/index.html" class="option">Home</a>
+      <a href="../Services/services_page.html" class="option">Services</a>
+      <a href="../Gallery/gallery_page.html" class="option">Gallery</a>
+      <a href="../Contact/contact_page.html" class="option">Contact</a>
+      <a href="../About/about_page.html" class="option">About</a>
+    </nav>
+
+    <div class="auth">
+        
+        <div id="nav-logged-in">
+            <button class="user-pill"><i class="fa-solid fa-user"></i> Rahul</button>
+        </div>
+
+        <div id="nav-logged-out" style="display: none;">
+            <button class="login"><a href="../Signup/signup.html">Login</a></button>
+            <button class="register"><a href="../Signup/signup.html">Register</a></button>
+        </div>
+
+    </div>
+  </header>
+  
+  <section class="hero-small">
+    <h1>Our Top Vendors</h1>
+    <p>Select a vendor to customize your service package</p>
+  </section>
+
+  <main class="vendor-container">
+    <div id="vendor-grid" class="vendor-grid"></div>
+  </main>
+
+  <div id="service-modal" class="modal-wrapper">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      
+      <div class="modal-header">
+        <img id="modal-img" src="" alt="Vendor">
+        <div>
+          <h2 id="modal-title">Vendor Name</h2>
+          <p id="modal-rating">⭐ 5.0</p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <h3>Customize Your Package</h3>
+        <p class="instruction">Select the services you need to get an estimated price.</p>
+        
+        <div id="services-list" class="services-list">
+          </div>
+
+        <div class="pricing-summary">
+          <span>Estimated Total:</span>
+          <span id="total-price">₹0</span>
+        </div>
+
+        <div class="modal-actions">
+          <button class="contact-btn" onclick="alert('Custom quote request sent to vendor!')">Contact & Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-col">
+        <h4 class="act"><i class="fa-solid fa-location-dot"></i> Address</h4>
+        <p>
+            <b>CMR College</b><br>  
+            Medchal District<br>
+            Pin-code: 501401<br>
+            Telangana, India
+        </p>
+        <a href="#" target="_blank" class="map-link">
+            Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+    <div class="footer-col end">
+        <h4 class="act">Explore</h4>
+        <ul class="footer-links">
+            <li><a href="../Services/services_page.html">Our Services</a></li>
+            <li><a href="../Gallery/gallery_page.html">Event Gallery</a></li>
+            <li><a href="../About/about_page.html">About Us</a></li>
+            <li><a href="../Contact/contact_page.html">Contact Us</a></li>
+        </ul>
+    </div>
+    <div class="footer-col end">
+        <h4 class="act">Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 09343489432</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 9999999999</p>
+        <p><i class="fa-solid fa-envelope"></i> info@eventnest.com</p>
+        
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+        </div>
+    </div>
+    <div class="footer-col" id="last">
+        <h4 class="act">Follow Us</h4>
+        <div class="social-icons">
+            <a href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        
+        <p class="copyright">©2035 by Event Nest. <br> Powered and secured by FireWall</p>
+        
+        <button id="down">
+            <a href="#" id="no">BOOK NOW</a>
+        </button>
+    </div>
+  </footer>
+
+  <script src="./vendor_script.js"></script>
+</body>
+</html>

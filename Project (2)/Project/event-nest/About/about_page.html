@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | EventNest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="./about_style.css">
+  <link rel="stylesheet" href="../master_style.css">
+</head>
+<body>
+
+  <header class="navbar">
+
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon">👤</div>
+          <div class="user-text">
+            <strong>Hello, Welcome</strong> <br>
+            <span id="sidebar-username">Rahul</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Trending</h4>
+        <a href="../Services/services_page.html">Best vendors</a>
+        <a href="../Services/services_page.html">Popular Events</a>
+
+        <h4>Event Categories</h4>
+        <a href="../Wedding/wedding_page.html">Weddings</a>
+        <a href="../Corporate/corporate.html">Corporate Events</a>
+        <a href="../Birthday/birthday_page.html">Birthdays</a>
+        <a href="../Privet-Parties/privet_page.html">Private Parties</a>
+
+        <h4>Account</h4>
+        <a href="../User-Dashboard/user_page.html">Your account</a>
+        
+        <div id="sidebar-logged-in">
+            <a href="#" class="logout-link" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <div id="sidebar-logged-out" style="display: none;">
+            <a href="../Signup/signup.html">Login</a>
+            <a href="../Signup/signup.html">Register</a>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search services...">
+    </div>
+
+    <nav>
+      <a href="../Home/index.html" class="option">Home</a>
+      <a href="../Services/services_page.html" class="option">Services</a>
+      <a href="../Gallery/gallery_page.html" class="option">Gallery</a>
+      <a href="../Contact/contact_page.html" class="option">Contact</a>
+      <a href="../About/about_page.html" class="option">About</a>
+    </nav>
+
+    <div class="auth">
+        
+        <div id="nav-logged-in">
+            <button class="user-pill"><i class="fa-solid fa-user"></i> Rahul</button>
+        </div>
+
+        <div id="nav-logged-out" style="display: none;">
+            <button class="login"><a href="../Signup/signup.html">Login</a></button>
+            <button class="register"><a href="../Signup/signup.html">Register</a></button>
+        </div>
+
+    </div>
+  </header>
+  
+  <main class="content">
+    
+    <section class="hero">
+      <div class="hero-text">
+        <h1>About Event Nest</h1>
+        <p>Making every celebration memorable and stress-free.</p>
+        <button onclick="window.location.href='#who-we-are'">Read More</button>
+      </div>
+      
+    </section>
+
+    <section class="who" id="who-we-are">
+      <div class="who-text">
+        <h2>Who We Are</h2>
+        <p>
+          Event Nest is a complete event management platform that connects customers
+          with trusted vendors to plan weddings, birthdays, corporate events, and
+          private celebrations. We bridge the gap between dream events and reality.
+        </p>
+      </div>
+      <div class="who-img">
+        <img src="https://catholictt.org/wp-content/uploads/2018/08/who-are-we.jpg" alt="Who we are">
+      </div>
+    </section>
+
+    <section class="mv">
+      <h2>Our Mission & Vision</h2>
+      <div class="mv-cards">
+        <div class="mv-card mission">
+          <h3>🎯 Our Mission</h3>
+          <ul>
+            <li>Simplify event planning</li>
+            <li>Connect users with reliable vendors</li>
+            <li>Deliver stress-free experiences</li>
+          </ul>
+        </div>
+
+        <div class="mv-card vision">
+          <h3>👁️ Our Vision</h3>
+          <ul>
+            <li>Become a trusted event platform</li>
+            <li>Support all types of celebrations</li>
+            <li>Create joyful memories</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="team">
+      <h2>Meet The Team</h2>
+      <div class="team-cards">
+        <div class="member">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjI6wK2tGyTm0i11ZgMf0ulzThqJcCkU04W4dTbJAoZjWnBddFeDse1e9uZIcixevZwOmd4eeI5P3OoyRm881hBG645NMmQUFg_WsR5RSVB6lLtuvUrrxdjasu9csL-MVwrrCuSFD1lUmH96JbLWOnJQM7VM0r4uEnZSSzZ_6ARyxUMeqm73jLZBkDs98U/s320/667cdb94-29a8-4ac9-bc16-4284ebb03a1c.jpeg" alt="Meena">
+          <h4>MEENA KOTA</h4>
+          <p>Project Lead</p>
+        </div>
+        <div class="member">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2SIm9Pnt6ttU7I7PcRGyW8ClDIVNKIGPiBGah-tfAHWZO2tSwNV4NWGBse2D7TMbCQ6qzyJTWxAFwuRN6NQ_w3emAl_heaYBCDiQatPuwUADIV6MQhKwrizsKSwri7xKpIm5GJxahe_cw4nEePEcz3-j_XcqO0rsepwIL2XS9xHrv_1_hJqvv4VAbyQI/s320/WhatsApp%20Image%202025-12-22%20at%2011.01.55%20AM.jpeg" alt="Vinay">    
+          <h4>VINAY KUMAR</h4>
+          <p>Lead Planner</p>
+        </div>
+        <div class="member">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwjzuTB3i46o6wa2ZdhrHIgEoagC76t_sErd0af8C7L1esK90luoHDQmgoMseAYsttqQ_FIpda5etk9_nq0sJGnsSFeIkcOCeQhtU1_WAWPgPc2_JrhtamleAnn4AZC7o9K9GUlzXGSj3969Iphk8UVuOiEK06PQP8D1Hv3iFwL1YjgU7C7qsBvIr_IJU/s320/WhatsApp%20Image%202026-01-08%20at%209.24.51%20PM.jpeg" alt="Kalyani">    
+          <h4>KALYANI</h4>
+          <p>Event Designer</p>
+        </div>
+        <div class="member">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhchiK872CQsRMrhwdbR26rIKqXw7nZUtdyO5JDU2CyIrs7DGwjKCBR9igF1hT5o9LCvUu6jMyhuEvfhZ3rzIUFCA_ysxXRD8lg_nphfprb1PuqX2c3Xek5uLFmjqDFvO-81QWE5g_bfmVdq0gdpTDaNiWa04D33HsqlF3JbW1Xj5Y1wm40ZfB_AQOKXK0/s320/WhatsApp%20Image%202025-12-22%20at%2011.56.50%20AM.jpeg" alt="Shanmukh"> 
+          <h4>SHANMUKH</h4>
+          <p>Coordinator</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to plan your next event with us?</h2>
+      <button><a href="../Services/services_page.html">Plan Your Event</a></button>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-col">
+        <h4 class="act"><i class="fa-solid fa-location-dot"></i> Address</h4>
+        <p>
+            <b>CMR College</b><br>  
+            Medchal District<br>
+            Pin-code: 501401<br>
+            Telangana, India
+        </p>
+        <a href="https://maps.google.com" target="_blank" class="map-link">
+            Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Explore</h4>
+        <ul class="footer-links">
+            <li><a href="../Services/services_page.html">Our Services</a></li>
+            <li><a href="../Gallery/gallery_page.html">Event Gallery</a></li>
+            <li><a href="../About/about_page.html">About Us</a></li>
+            <li><a href="../Contact/contact_page.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 09343489432</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 9999999999</p>
+        <p><i class="fa-solid fa-envelope"></i> info@eventnest.com</p>
+        
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <div class="footer-col" id="last">
+        <h4 class="act">Follow Us</h4>
+        <div class="social-icons">
+            <a href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.github.com"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        
+        <p class="copyright">©2035 by Event Nest. <br> Powered and secured by FireWall</p>
+        
+        <button id="down">
+            <a href="../Services/services_page.html" id="no">BOOK NOW</a>
+        </button>
+    </div>
+  </footer>
+
+  <script src="./about_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Summit | EventNest</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="./education_style.css">
+    <link rel="stylesheet" href="../master_style.css">
+</head>
+<body class="education-page">
+
+   
+  <header class="navbar">
+
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon">👤</div>
+          <div class="user-text">
+            <strong>Hello, Welcome</strong> <br>
+            <span id="sidebar-username">Rahul</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Trending</h4>
+        <a href="../Services/services_page.html">Best vendors</a>
+        <a href="../Services/services_page.html">Popular Events</a>
+
+        <h4>Event Categories</h4>
+        <a href="../Wedding/wedding_page.html">Weddings</a>
+        <a href="../Corporate/corporate.html">Corporate Events</a>
+        <a href="../Birthday/birthday_page.html">Birthdays</a>
+        <a href="../Privet-Parties/privet_page.html">Private Parties</a>
+
+        <h4>Account</h4>
+        <a href="../User-Dashboard/user_page.html">Your account</a>
+        
+        <div id="sidebar-logged-in">
+            <a href="#" class="logout-link" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <div id="sidebar-logged-out" style="display: none;">
+            <a href="../Signup/signup.html">Login</a>
+            <a href="../Signup/signup.html">Register</a>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search services...">
+    </div>
+
+    <nav>
+      <a href="../Home/index.html" class="option">Home</a>
+      <a href="../Services/services_page.html" class="option">Services</a>
+      <a href="../Gallery/gallery_page.html" class="option">Gallery</a>
+      <a href="../Contact/contact_page.html" class="option">Contact</a>
+      <a href="../About/about_page.html" class="option">About</a>
+    </nav>
+
+    <div class="auth">
+        
+        <div id="nav-logged-in">
+            <button class="user-pill"><i class="fa-solid fa-user"></i> Rahul</button>
+        </div>
+
+        <div id="nav-logged-out" style="display: none;">
+            <button class="login"><a href="../Signup/signup.html">Login</a></button>
+            <button class="register"><a href="../Signup/signup.html">Register</a></button>
+        </div>
+
+    </div>
+  </header>
+  
+    <section class="hero">
+        <img src="https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="University Hall">
+    </section>
+
+    <section class="event-header">
+        <div class="header-info">
+            <div class="event-thumb"> 
+                <img src="https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tech Seminar">
+            </div>
+            <div class="text-details">
+                <h1>AI & Future Tech Summit 2026</h1>
+                <div class="meta">
+                    ⭐⭐⭐⭐⭐ 4.8 <span>(450 reviews)</span> · 📍 Convention Centre · 🕒 2-Day Event
+                </div>
+            </div>
+        </div>
+        <button class="primary-btn theme-btn"><a href="../Vendors-List/vendor_page.html">List of Vendors</a></button>
+    </section>
+
+    <main class="content">
+        <div class="left">
+            <div class="card">
+                <h2>About the Education Summit</h2>
+                <p>Designed for innovators and educators, this summit explores the intersection of Artificial Intelligence and modern pedagogy. Gain insights from global leaders and participate in hands-on labs.</p>
+                <ul class="features-list">
+                    <li>🎓 Professional Certification</li>
+                    <li>📂 Exclusive Access to Research Papers</li>
+                    <li>🤝 Networking Lunch included</li>
+                    <li>💻 Real-world Case Studies</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Agenda & Workshops</h2>
+                <div class="sub-events-grid">
+                    <div class="sub-event-item">
+                        <span class="emoji">🎤</span>
+                        <div>
+                            <strong>Keynote Addresses</strong>
+                            <p>Foundational talks from MIT and Stanford professors.</p>
+                        </div>
+                    </div>
+                    <div class="sub-event-item">
+                        <span class="emoji">💻</span>
+                        <div>
+                            <strong>Interactive Labs</strong>
+                            <p>Build your first AI model in this 3-hour guided session.</p>
+                        </div>
+                    </div>
+                    <div class="sub-event-item">
+                        <span class="emoji">📝</span>
+                        <div>
+                            <strong>Panel Discussion</strong>
+                            <p>Ethics in Digital Education: A debate with industry leads.</p>
+                        </div>
+                    </div>
+                    <div class="sub-event-item">
+                        <span class="emoji">🏆</span>
+                        <div>
+                            <strong>Innovation Awards</strong>
+                            <p>Recognizing the top educational tools of the year.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="card pricing-card">
+                <h2>Registration Fees</h2>
+                <div class="price-range">₹2,500 – ₹12,000</div>
+                <p class="small-text">Early bird pricing ends in 4 days.</p>
+                <button class="primary-btn theme-btn full-width">Reserve My Spot</button>
+            </div>
+
+            <div class="card speaker-card">
+                <h3>Key Speaker</h3>
+                <div class="mini-profile">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop" alt="Speaker" style="width:50px; height:50px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+                    <br>
+                    <strong>Dr. Sarah Jenkins</strong>
+                    <p>Director of AI at EduTech Global</p>
+                </div>
+                <a href="#" class="view-link">View full speaker list</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+  <footer>
+    <div class="footer-col">
+        <h4 class="act"><i class="fa-solid fa-location-dot"></i> Address</h4>
+        <p>
+            <b>CMR College</b><br>  
+            Medchal District<br>
+            Pin-code: 501401<br>
+            Telangana, India
+        </p>
+        <a href="https://maps.google.com" target="_blank" class="map-link">
+            Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Explore</h4>
+        <ul class="footer-links">
+            <li><a href="../Services/services_page.html">Our Services</a></li>
+            <li><a href="../Gallery/gallery_page.html">Event Gallery</a></li>
+            <li><a href="../About/about_page.html">About Us</a></li>
+            <li><a href="../Contact/contact_page.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 09343489432</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 9999999999</p>
+        <p><i class="fa-solid fa-envelope"></i> info@eventnest.com</p>
+        
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <div class="footer-col" id="last">
+        <h4 class="act">Follow Us</h4>
+        <div class="social-icons">
+            <a href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.github.com"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        
+        <p class="copyright">©2035 by Event Nest. <br> Powered and secured by FireWall</p>
+        
+        <button id="down">
+            <a href="../Services/services_page.html" id="no">BOOK NOW</a>
+        </button>
+    </div>
+</footer>
+
+    <script src="./education_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catering Services | Event Nest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./catering_style.css">
+    <link rel="stylesheet" href="../master_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  
+  <header class="navbar">
+
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon">👤</div>
+          <div class="user-text">
+            <strong>Hello, Welcome</strong> <br>
+            <span id="sidebar-username">Rahul</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Trending</h4>
+        <a href="../Services/services_page.html">Best vendors</a>
+        <a href="../Services/services_page.html">Popular Events</a>
+
+        <h4>Event Categories</h4>
+        <a href="../Wedding/wedding_page.html">Weddings</a>
+        <a href="../Corporate/corporate.html">Corporate Events</a>
+        <a href="../Birthday/birthday_page.html">Birthdays</a>
+        <a href="../Privet-Parties/privet_page.html">Private Parties</a>
+
+        <h4>Account</h4>
+        <a href="../User-Dashboard/user_page.html">Your account</a>
+        
+        <div id="sidebar-logged-in">
+            <a href="#" class="logout-link" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <div id="sidebar-logged-out" style="display: none;">
+            <a href="../Signup/signup.html">Login</a>
+            <a href="../Signup/signup.html">Register</a>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search services...">
+    </div>
+
+    <nav>
+      <a href="../Home/index.html" class="option">Home</a>
+      <a href="../Services/services_page.html" class="option">Services</a>
+      <a href="../Gallery/gallery_page.html" class="option">Gallery</a>
+      <a href="../Contact/contact_page.html" class="option">Contact</a>
+      <a href="../About/about_page.html" class="option">About</a>
+    </nav>
+
+    <div class="auth">
+        
+        <div id="nav-logged-in">
+            <button class="user-pill"><i class="fa-solid fa-user"></i> Rahul</button>
+        </div>
+
+        <div id="nav-logged-out" style="display: none;">
+            <button class="login"><a href="../Signup/signup.html">Login</a></button>
+            <button class="register"><a href="../Signup/signup.html">Register</a></button>
+        </div>
+
+    </div>
+  </header>
+  
+  <section class="catering-hero">
+      <h1>Exquisite Catering & Culinary Experiences</h1>
+      <p>From traditional feasts to modern gourmet, find the perfect taste for your event.</p>
+  </section>
+
+  <section class="filters">
+      <select>
+          <option>All Cuisines</option>
+          <option>North Indian</option>
+          <option>South Indian</option>
+          <option>Continental</option>
+          <option>Asian</option>
+      </select>
+      <select>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+      </select>
+      <select>
+          <option>Rating: 4.5+</option>
+          <option>Rating: 4.0+</option>
+      </select>
+  </section>
+
+  <section class="catering-list">
+      
+      <div class="caterer-card">
+          <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Indian Food">
+              <span class="badge">Top Rated</span>
+          </div>
+          <div class="card-info">
+              <div class="head">
+                  <h3>Royal Spice Banquet</h3>
+                  <span class="rating">4.9 <i class="fa-solid fa-star"></i></span>
+              </div>
+              <p class="location"><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra</p>
+              
+              <div class="specialties">
+                  <span>North Indian</span>
+                  <span>Mughlai</span>
+                  <span>Live Tandoor</span>
+              </div>
+
+              <div class="menu-highlight">
+                  <strong>Menu Highlights:</strong>
+                  <p>Butter Chicken, Dal Makhani, Paneer Tikka, Assorted Naans.</p>
+                  <p class="custom-note"><i class="fa-solid fa-check-circle"></i> 100% Customizable Menu</p>
+              </div>
+
+              <div class="pricing">
+                  <div class="cost">
+                      <span class="label">Starting at</span>
+                      <strong>₹850 <small>/ plate</small></strong>
+                  </div>
+                  <div class="actions">
+                      <button class="view-btn" onclick="openMenuModal('royal-spice')">View Menu</button>
+                      <button class="book-btn"><a href="../Booking/book_page.html">Book Now</a></button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="caterer-card">
+          <div class="card-img">
+              <img src="https://cf0316.s3.amazonaws.com/cookificom/cuisine/6-south-indian/cookificomcuisine6-south-indiansi-banner-3ba806-fbe8c3.jpg" alt="South Indian Food">
+          </div>
+          <div class="card-info">
+              <div class="head">
+                  <h3>Dakshin Flavors</h3>
+                  <span class="rating">4.7 <i class="fa-solid fa-star"></i></span>
+              </div>
+              <p class="location"><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu</p>
+              
+              <div class="specialties">
+                  <span>South Indian</span>
+                  <span>Chettinad</span>
+                  <span>Banana Leaf</span>
+              </div>
+
+              <div class="menu-highlight">
+                  <strong>Menu Highlights:</strong>
+                  <p>Filter Coffee, 20+ Dosa Varieties, Payasam, Fish Fry.</p>
+                  <p class="custom-note"><i class="fa-solid fa-check-circle"></i> Separate Veg Kitchen</p>
+              </div>
+
+              <div class="pricing">
+                  <div class="cost">
+                      <span class="label">Starting at</span>
+                      <strong>₹450 <small>/ plate</small></strong>
+                  </div>
+                  <div class="actions">
+                      <button class="view-btn" onclick="openMenuModal('dakshin-flavors')">View Menu</button>
+                      <button class="book-btn"><a href="../Booking/book_page.html">Book Now</a></button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="caterer-card">
+          <div class="card-img">
+              <img src="https://static.vecteezy.com/system/resources/thumbnails/044/458/371/small/ready-to-eat-food-at-the-wedding-wedding-catering-photo.jpg" alt="Continental">
+              <span class="badge premium">Premium</span>
+          </div>
+          <div class="card-info">
+              <div class="head">
+                  <h3>The Continental Table</h3>
+                  <span class="rating">5.0 <i class="fa-solid fa-star"></i></span>
+              </div>
+              <p class="location"><i class="fa-solid fa-location-dot"></i> Bangalore, Karnataka</p>
+              
+              <div class="specialties">
+                  <span>Italian</span>
+                  <span>Continental</span>
+                  <span>Cocktail Bar</span>
+              </div>
+
+              <div class="menu-highlight">
+                  <strong>Menu Highlights:</strong>
+                  <p>Wood-fired Pizza, Pasta Station, Gourmet Salads, Cheesecake.</p>
+                  <p class="custom-note"><i class="fa-solid fa-check-circle"></i> Private Chef Available</p>
+              </div>
+
+              <div class="pricing">
+                  <div class="cost">
+                      <span class="label">Starting at</span>
+                      <strong>₹1,200 <small>/ plate</small></strong>
+                  </div>
+                  <div class="actions">
+                      <button class="view-btn" onclick="openMenuModal('continental-table')">View Menu</button>
+                      <button class="book-btn"><a href="../Booking/book_page.html">Book Now</a></button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="caterer-card">
+        <div class="card-img">
+            <img src="https://thumbs.dreamstime.com/b/catering-sweets-closeup-various-kinds-fruit-pastry-eve-catering-sweets-closeup-various-kinds-fruit-pastry-event-119691129.jpg" alt="Desserts">
+        </div>
+        <div class="card-info">
+            <div class="head">
+                <h3>Sweet Tooth Events</h3>
+                <span class="rating">4.8 <i class="fa-solid fa-star"></i></span>
+            </div>
+            <p class="location"><i class="fa-solid fa-location-dot"></i> Delhi NCR</p>
+            
+            <div class="specialties">
+                <span>Dessert Bar</span>
+                <span>Bakeries</span>
+                <span>Ice Cream</span>
+            </div>
+
+            <div class="menu-highlight">
+                <strong>Menu Highlights:</strong>
+                <p>Custom Cakes, Macarons, Chocolate Fountain, Live Waffles.</p>
+                <p class="custom-note"><i class="fa-solid fa-check-circle"></i> Theme Based Setup</p>
+            </div>
+
+            <div class="pricing">
+                <div class="cost">
+                    <span class="label">Starting at</span>
+                    <strong>₹300 <small>/ plate</small></strong>
+                </div>
+                <div class="actions">
+                    <button class="view-btn" onclick="openMenuModal('sweet-tooth')">View Menu</button>
+                    <button class="book-btn"><a href="../Booking/book_page.html">Book Now</a></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </section>
+
+  <div id="menu-modal" class="modal-wrapper">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeMenuModal()">×</span>
+      
+      <div class="modal-header">
+        <h2 id="modal-caterer-name">Caterer Name</h2>
+        <p class="modal-sub">Explore our curated menu packages</p>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+        <button class="tab-btn" onclick="filterMenu('starter')">Starters</button>
+        <button class="tab-btn" onclick="filterMenu('main')">Main Course</button>
+        <button class="tab-btn" onclick="filterMenu('dessert')">Desserts</button>
+        <button class="tab-btn" onclick="filterMenu('beverage')">Beverages</button>
+      </div>
+
+      <div id="menu-items-container" class="menu-items-grid">
+        </div>
+      
+      <div class="modal-footer">
+          <div class="total-est">
+              <span>Estimated Cost: </span>
+              <strong id="cart-total">₹0</strong>
+          </div>
+          <button class="book-btn full-width" onclick="alert('Proceeding to Booking...')">Request Quote with Selection</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-col">
+        <h4 class="act"><i class="fa-solid fa-location-dot"></i> Address</h4>
+        <p>
+            <b>CMR College</b><br>  
+            Medchal District<br>
+            Pin-code: 501401<br>
+            Telangana, India
+        </p>
+        <a href="https://maps.google.com" target="_blank" class="map-link">
+            Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Explore</h4>
+        <ul class="footer-links">
+            <li><a href="../Services/services_page.html">Our Services</a></li>
+            <li><a href="../Gallery/gallery_page.html">Event Gallery</a></li>
+            <li><a href="../About/about_page.html">About Us</a></li>
+            <li><a href="../Contact/contact_page.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 09343489432</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 9999999999</p>
+        <p><i class="fa-solid fa-envelope"></i> info@eventnest.com</p>
+        
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <div class="footer-col" id="last">
+        <h4 class="act">Follow Us</h4>
+        <div class="social-icons">
+            <a href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        
+        <p class="copyright">©2035 by Event Nest. <br> Powered and secured by FireWall</p>
+        
+        <button id="down">
+            <a href="../Services/services_page.html" id="no">BOOK NOW</a>
+        </button>
+    </div>
+  </footer>
+
+  <script src="./catering_script.js"></script>
+</body>
+</html>

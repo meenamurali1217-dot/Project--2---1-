@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Schedule Your Event | Event Nest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./book_style.css">
+  <link rel="stylesheet" href="../master_style.css">
+</head>
+<body>
+
+
+  
+  <header class="navbar">
+
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon">👤</div>
+          <div class="user-text">
+            <strong>Hello, Welcome</strong> <br>
+            <span id="sidebar-username">Rahul</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Trending</h4>
+        <a href="../Services/services_page.html">Best vendors</a>
+        <a href="../Services/services_page.html">Popular Events</a>
+
+        <h4>Event Categories</h4>
+        <a href="../Wedding/wedding_page.html">Weddings</a>
+        <a href="../Corporate/corporate.html">Corporate Events</a>
+        <a href="../Birthday/birthday_page.html">Birthdays</a>
+        <a href="../Privet-Parties/privet_page.html">Private Parties</a>
+
+        <h4>Account</h4>
+        <a href="../User-Dashboard/user_page.html">Your account</a>
+        
+        <div id="sidebar-logged-in">
+            <a href="#" class="logout-link" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <div id="sidebar-logged-out" style="display: none;">
+            <a href="../Signup/signup.html">Login</a>
+            <a href="../Signup/signup.html">Register</a>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search services...">
+    </div>
+
+    <nav>
+      <a href="../Home/index.html" class="option">Home</a>
+      <a href="../Services/services_page.html" class="option">Services</a>
+      <a href="../Gallery/gallery_page.html" class="option">Gallery</a>
+      <a href="../Contact/contact_page.html" class="option">Contact</a>
+      <a href="../About/about_page.html" class="option">About</a>
+    </nav>
+
+    <div class="auth">
+        
+        <div id="nav-logged-in">
+            <button class="user-pill"><i class="fa-solid fa-user"></i> Rahul</button>
+        </div>
+
+        <div id="nav-logged-out" style="display: none;">
+            <button class="login"><a href="../Signup/signup.html">Login</a></button>
+            <button class="register"><a href="../Signup/signup.html">Register</a></button>
+        </div>
+
+    </div>
+  </header>
+  
+<section class="page">
+  <div class="page-header">
+    <h1>Schedule Your Event</h1>
+    <p>Choose a date and time that works best for your special occasion.</p>
+  </div>
+
+  <div class="booking-layout">
+    <div class="card calendar">
+      <div class="calendar-header">
+        <button class="cal-nav">&lt;</button>
+        <span>January 2026</span>
+        <button class="cal-nav">&gt;</button>
+      </div>
+
+      <div class="weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+
+      <div class="days">
+        <span></span><span></span><span></span>
+        <span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span>
+        <span class="day">5</span><span class="day">6</span><span class="day active">7</span><span class="day">8</span>
+        <span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span>
+        <span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span>
+        <span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span>
+        <span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span>
+        <span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span>
+        <span class="day">29</span><span class="day">30</span><span class="day">31</span>
+      </div>
+      <p class="timezone"><i class="fa-solid fa-earth-americas"></i> Time Zone: IST (India Standard Time)</p>
+    </div>
+
+    <div class="card slots">
+      <div class="card-img-header">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=500&q=80" alt="Event Venue">
+      </div>
+      <h3>Wednesday, Jan 7</h3>
+      <p class="instr">Select an available time slot:</p>
+
+      <div class="slot-grid">
+        <button class="slot selected">10:00 AM</button>
+        <button class="slot">10:30 AM</button>
+        <button class="slot">11:00 AM</button>
+        <button class="slot">11:30 AM</button>
+        <button class="slot">12:00 PM</button>
+        <button class="slot">12:30 PM</button>
+        <button class="slot">1:00 PM</button>
+        <button class="slot">1:30 PM</button>
+      </div>
+      <a href="#" class="show-all">Show more times</a>
+    </div>
+
+    <div class="card summary">
+      <div class="card-img-header">
+        <img src="https://thumbs.dreamstime.com/b/colorful-balloons-confetti-party-celebration-320497202.jpg">
+      </div>
+      <h3>Service Details</h3>
+      <div class="detail">
+        <strong><i class="fa-solid fa-calendar-check"></i> Event Type:</strong>
+        <span>Wedding Ceremony</span>
+      </div>
+      <div class="detail">
+        <strong><i class="fa-solid fa-location-dot"></i> Location:</strong>
+        <span>Bangalore</span>
+      </div>
+      <div class="detail">
+        <strong><i class="fa-solid fa-clock"></i> Duration:</strong>
+        <span>Full Day</span>
+      </div>
+
+      <div class="price-box">
+        <span class="price-label">Estimated Budget</span>
+        <div class="price-amount">₹50,000 – ₹2L</div>
+      </div>
+      <button class="primary-btn">Continue to Booking</button>
+    </div>
+  </div>
+
+  <!-- <button class="chat-btn"><i class="fa-solid fa-comment-dots"></i> Let’s Chat</button> -->
+</section>
+
+<!-- Footer -->
+  <footer>
+    <div class="footer-col">
+        <h4 class="act"><i class="fa-solid fa-location-dot"></i> Address</h4>
+        <p>
+            <b>CMR College</b><br>  
+            Medchal District<br>
+            Pin-code: 501401<br>
+            Telangana, India
+        </p>
+        <a href="https://maps.google.com" target="_blank" class="map-link">
+            Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Explore</h4>
+        <ul class="footer-links">
+            <li><a href="../Services/services_page.html">Our Services</a></li>
+            <li><a href="../Gallery/gallery_page.html">Event Gallery</a></li>
+            <li><a href="../About/about_page.html">About Us</a></li>
+            <li><a href="../Contact/contact_page.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 09343489432</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 9999999999</p>
+        <p><i class="fa-solid fa-envelope"></i> info@eventnest.com</p>
+        
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <div class="footer-col" id="last">
+        <h4 class="act">Follow Us</h4>
+        <div class="social-icons">
+            <a href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        
+        <p class="copyright">©2035 by Event Nest. <br> Powered and secured by FireWall</p>
+        
+        <button id="down">
+            <a href="../Services/services_page.html" id="no">BOOK NOW</a>
+        </button>
+    </div>
+</footer>
+
+</body>
+<script src="./book_script.js"></script>
+</html>

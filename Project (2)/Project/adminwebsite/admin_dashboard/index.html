@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Event Nest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon" style="background: #e74c3c; color: white;">🛡️</div>
+          <div class="user-text">
+            <strong>Administrator</strong> <br>
+            <span>System Owner</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Management</h4>
+        <a href="#" class="active-link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="../user_page/user.html"><i class="fa-solid fa-users"></i> Manage Users</a>
+        <a href="../vendormanagement_page/vendormanagement.html"><i class="fa-solid fa-store"></i> Manage Vendors</a>
+        <a href="../booking_page/booking.html"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+
+        <h4>Analytics & Finance</h4>
+        <a href="../revenue_page/revenue.html"><i class="fa-solid fa-chart-line"></i> Revenue Reports</a>
+
+        <h4>System</h4>
+        <a href="../setting_page/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="../../event-nest/Signup/signup.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="Logo" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search system data...">
+    </div>
+
+    <nav class="desktop-nav">
+      <a href="#" class="option" style="color:#2196f3;">Dashboard</a>
+      <a href="../vendormanagement_page/vendormanagement.html" class="option">Vendors</a>
+      <a href="../user_page/user.html" class="option">Users</a>
+      <a href="../booking_page/booking.html" class="option">Booking</a>
+    </nav>
+    
+    <div class="auth">
+      <button class="register" style="background-color: #333;"><i class="fa-solid fa-shield-halved"></i> Admin Panel</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+      
+      <div class="admin-hero-modern">
+          <div class="hero-content">
+              <h1>Good Morning, Admin! ☀️</h1>
+              <p>Here is your daily briefing. You have <strong>5 pending approvals</strong> and <strong>12 new bookings</strong> today.</p>
+              <div class="hero-actions">
+                  <button class="btn-glass"><i class="fa-solid fa-file-export"></i> Export Report</button>
+                  <button class="btn-glass primary"><i class="fa-solid fa-plus"></i> Add Vendor</button>
+              </div>
+          </div>
+          <div class="hero-decoration">
+              <div class="circle c1"></div>
+              <div class="circle c2"></div>
+              <img src="https://static.vecteezy.com/system/resources/previews/005/360/182/original/online-data-analysis-flat-illustration-of-data-analytics-vector.jpg" alt="Analytics Illustration" class="hero-img">
+          </div>
+      </div>
+
+      <section class="modern-stats-grid">
+          
+          <div class="stat-box gradient-blue">
+              <div class="stat-top">
+                  <div>
+                      <span>Total Revenue</span>
+                      <h3 class="counter" data-target="1250000">0</h3>
+                  </div>
+                  <i class="fa-solid fa-indian-rupee-sign icon-bg"></i>
+              </div>
+              <div class="stat-bottom">
+                  <span class="badge white-badge">+18%</span>
+                  <small>Since last month</small>
+              </div>
+          </div>
+
+          <div class="stat-box gradient-purple">
+              <div class="stat-top">
+                  <div>
+                      <span>Total Bookings</span>
+                      <h3 class="counter" data-target="1420">0</h3>
+                  </div>
+                  <i class="fa-solid fa-calendar-check icon-bg"></i>
+              </div>
+              <div class="stat-bottom">
+                  <span class="badge white-badge">+5%</span>
+                  <small>Since last week</small>
+              </div>
+          </div>
+
+          <div class="stat-box gradient-orange">
+              <div class="stat-top">
+                  <div>
+                      <span>Active Users</span>
+                      <h3 class="counter" data-target="8540">0</h3>
+                  </div>
+                  <i class="fa-solid fa-users icon-bg"></i>
+              </div>
+              <div class="stat-bottom">
+                  <span class="badge white-badge">+120</span>
+                  <small>New registrations</small>
+              </div>
+          </div>
+
+          <div class="stat-box gradient-green">
+              <div class="stat-top">
+                  <div>
+                      <span>Service Providers</span>
+                      <h3 class="counter" data-target="156">0</h3>
+                  </div>
+                  <i class="fa-solid fa-store icon-bg"></i>
+              </div>
+              <div class="stat-bottom">
+                  <span class="badge white-badge warning">8 Pending</span>
+                  <small>Needs approval</small>
+              </div>
+          </div>
+      </section>
+
+      <section class="dashboard-main-grid">
+          
+          <div class="grid-left">
+              
+              <div class="card graph-card">
+                  <div class="card-header-flex">
+                      <h2><i class="fa-solid fa-chart-simple"></i> Revenue Analytics</h2>
+                      <select class="minimal-select">
+                          <option>This Week</option>
+                          <option>This Month</option>
+                      </select>
+                  </div>
+                  <div class="chart-visual">
+                      <div class="bar-wrapper">
+                          <div class="bar" style="height: 40%;" data-tooltip="Mon: ₹40k"></div>
+                          <span class="day">M</span>
+                      </div>
+                      <div class="bar-wrapper">
+                          <div class="bar" style="height: 65%;" data-tooltip="Tue: ₹65k"></div>
+                          <span class="day">T</span>
+                      </div>
+                      <div class="bar-wrapper">
+                          <div class="bar" style="height: 50%;" data-tooltip="Wed: ₹50k"></div>
+                          <span class="day">W</span>
+                      </div>
+                      <div class="bar-wrapper">
+                          <div class="bar active" style="height: 90%;" data-tooltip="Thu: ₹90k"></div>
+                          <span class="day">T</span>
+                      </div>
+                      <div class="bar-wrapper">
+                          <div class="bar" style="height: 75%;" data-tooltip="Fri: ₹75k"></div>
+                          <span class="day">F</span>
+                      </div>
+                      <div class="bar-wrapper">
+                          <div class="bar" style="height: 60%;" data-tooltip="Sat: ₹60k"></div>
+                          <span class="day">S</span>
+                      </div>
+                      <div class="bar-wrapper">
+                          <div class="bar" style="height: 85%;" data-tooltip="Sun: ₹85k"></div>
+                          <span class="day">S</span>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="card tasks-card">
+                  <div class="card-header-flex">
+                      <h2><i class="fa-solid fa-list-check"></i> Pending Tasks</h2>
+                      <button class="icon-btn-small"><i class="fa-solid fa-plus"></i></button>
+                  </div>
+                  <div class="task-list">
+                      <div class="task-item">
+                          <input type="checkbox" id="t1">
+                          <label for="t1">Verify vendor documentation for "Spice Route".</label>
+                          <span class="tag high">High</span>
+                      </div>
+                      <div class="task-item">
+                          <input type="checkbox" id="t2">
+                          <label for="t2">Refund processing for Booking #BK-903.</label>
+                          <span class="tag med">Med</span>
+                      </div>
+                      <div class="task-item">
+                          <input type="checkbox" id="t3">
+                          <label for="t3">Update terms and conditions page.</label>
+                          <span class="tag low">Low</span>
+                      </div>
+                      <div class="task-item">
+                          <input type="checkbox" id="t4">
+                          <label for="t4">Review monthly revenue report.</label>
+                          <span class="tag low">Low</span>
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+
+          <div class="grid-right">
+              
+              <div class="card system-card">
+                  <h2>System Status</h2>
+                  <div class="status-grid">
+                      <div class="status-item">
+                          <div class="circular-chart" style="background: conic-gradient(#4caf50 98%, #f1f5f9 0%);">
+                              <span>98%</span>
+                          </div>
+                          <p>Server Uptime</p>
+                      </div>
+                      <div class="status-item">
+                          <div class="circular-chart" style="background: conic-gradient(#2196f3 65%, #f1f5f9 0%);">
+                              <span>65%</span>
+                          </div>
+                          <p>Storage Used</p>
+                      </div>
+                      <div class="status-item">
+                          <div class="circular-chart" style="background: conic-gradient(#ff9800 42%, #f1f5f9 0%);">
+                              <span>42%</span>
+                          </div>
+                          <p>CPU Load</p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="card feed-card">
+                  <div class="card-header-flex">
+                      <h2>Live Feed</h2>
+                      <span class="live-indicator">● Live</span>
+                  </div>
+                  <ul class="live-list">
+                      <li>
+                          <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="User">
+                          <div>
+                              <strong>Priya S.</strong> booked a Decorator.
+                              <small>Just now</small>
+                          </div>
+                      </li>
+                      <li>
+                          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="User">
+                          <div>
+                              <strong>Rahul K.</strong> signed up.
+                              <small>5 mins ago</small>
+                          </div>
+                      </li>
+                      <li>
+                          <div class="icon-placeholder bg-orange"><i class="fa-solid fa-store"></i></div>
+                          <div>
+                              <strong>Elite Decorators</strong> updated profile.
+                              <small>12 mins ago</small>
+                          </div>
+                      </li>
+                      <li>
+                          <div class="icon-placeholder bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                          <div>
+                              <strong>System</strong> flagged a transaction.
+                              <small>30 mins ago</small>
+                          </div>
+                      </li>
+                  </ul>
+              </div>
+
+          </div>
+
+      </section>
+
+  </main>
+
+  <footer>
+        <div class="footer-col">
+            CMR college <br>  
+            Kandlakoya<br>
+            Medchel Telangana
+        </div>
+        <div class="footer-col end">
+            Tel: 08965436 <br>
+            Ph.no:91 8976564390<br>
+            info@eventnest.com
+        </div>
+        <div class="footer-col end">
+            ©2035 by EventNest. <br>
+            Powered and secured by FireWall
+        </div>
+        <div class="footer-col" id="last">
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.github.com"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+            </div> 
+            <br>
+            <button id="down"><a href="../booking_page/booking.html" id="no">Bookings</a></button>
+        </div>
+  </footer>
+
+  <div id="vendor-modal" class="modal-overlay">
+      <div class="modal-card">
+          <div class="modal-header">
+              <h2><i class="fa-solid fa-store"></i> Add New Vendor</h2>
+              <span class="close-modal-btn" onclick="closeVendorModal()">&times;</span>
+          </div>
+          
+          <form id="add-vendor-form">
+              <div class="form-grid">
+                  <div class="form-group full-width">
+                      <label>Business Name</label>
+                      <input type="text" placeholder="e.g. Elite Catering Services" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Service Category</label>
+                      <select required>
+                          <option value="">Select Category</option>
+                          <option value="Catering">Catering</option>
+                          <option value="Decoration">Decoration</option>
+                          <option value="Photography">Photography</option>
+                          <option value="Venue">Venue</option>
+                          <option value="Entertainment">Entertainment</option>
+                      </select>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Starting Price (₹)</label>
+                      <input type="number" placeholder="e.g. 50000" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Contact Person</label>
+                      <input type="text" placeholder="Manager Name" required>
+                  </div>
+
+                  <div class="form-group">
+                      <label>Phone Number</label>
+                      <input type="tel" placeholder="+91 99999 99999" required>
+                  </div>
+
+                  <div class="form-group full-width">
+                      <label>Email Address</label>
+                      <input type="email" placeholder="vendor@email.com" required>
+                  </div>
+
+                  <div class="form-group full-width">
+                      <label>Business Address</label>
+                      <input type="text" placeholder="Full address with pincode" required>
+                  </div>
+
+                  <div class="form-group full-width">
+                      <label>Description / Bio</label>
+                      <textarea rows="4" placeholder="Describe the services provided..."></textarea>
+                  </div>
+
+                  <div class="form-group full-width">
+                      <label>Upload Portfolio Images</label>
+                      <div class="file-upload-wrapper">
+                          <input type="file" id="vendor-img" multiple accept="image/*" onchange="previewImages()">
+                          <div class="upload-box">
+                              <i class="fa-solid fa-cloud-arrow-up"></i>
+                              <p>Click to upload or drag images here</p>
+                          </div>
+                      </div>
+                      <div id="image-preview-container" class="preview-grid"></div>
+                  </div>
+              </div>
+
+              <div class="modal-footer">
+                  <button type="button" class="btn-cancel" onclick="closeVendorModal()">Cancel</button>
+                  <button type="submit" class="btn-save">Save Vendor</button>
+              </div>
+          </form>
+      </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Wonders Baby Shower | EventNest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./baby_style.css">
+    <link rel="stylesheet" href="../master_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<header class="navbar">
+
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon">👤</div>
+          <div class="user-text">
+            <strong>Hello, Welcome</strong> <br>
+            <span id="sidebar-username">Rahul</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Trending</h4>
+        <a href="../Services/services_page.html">Best vendors</a>
+        <a href="../Services/services_page.html">Popular Events</a>
+
+        <h4>Event Categories</h4>
+        <a href="../Wedding/wedding_page.html">Weddings</a>
+        <a href="../Corporate/corporate.html">Corporate Events</a>
+        <a href="../Birthday/birthday_page.html">Birthdays</a>
+        <a href="../Privet-Parties/privet_page.html">Private Parties</a>
+
+        <h4>Account</h4>
+        <a href="../User-Dashboard/user_page.html">Your account</a>
+        
+        <div id="sidebar-logged-in">
+            <a href="#" class="logout-link" onclick="confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+
+        <div id="sidebar-logged-out" style="display: none;">
+            <a href="../Signup/signup.html">Login</a>
+            <a href="../Signup/signup.html">Register</a>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search services...">
+    </div>
+
+    <nav>
+      <a href="../Home/index.html" class="option">Home</a>
+      <a href="../Services/services_page.html" class="option">Services</a>
+      <a href="../Gallery/gallery_page.html" class="option">Gallery</a>
+      <a href="../Contact/contact_page.html" class="option">Contact</a>
+      <a href="../About/about_page.html" class="option">About</a>
+    </nav>
+
+    <div class="auth">
+        
+        <div id="nav-logged-in">
+            <button class="user-pill"><i class="fa-solid fa-user"></i> Rahul</button>
+        </div>
+
+        <div id="nav-logged-out" style="display: none;">
+            <button class="login"><a href="../Signup/signup.html">Login</a></button>
+            <button class="register"><a href="../Signup/signup.html">Register</a></button>
+        </div>
+
+    </div>
+  </header>
+
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=2070&auto=format&fit=crop" alt="Blue Baby Shower Decor">
+    </section>
+
+    <section class="event-header">
+        <div class="header-info">
+            <div class="event-thumb"> 
+                <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=2071&auto=format&fit=crop" alt="Newborn Baby">
+            </div>
+            <div class="text-details">
+                <h1>A Star is Born: Baby Shower 2026</h1>
+                <div class="meta">
+                    ⭐⭐⭐⭐⭐ 4.9 <span>(210 reviews)</span> · 📍 Sky Garden · 🕒 Afternoon Soirée
+                </div>
+            </div>
+        </div>
+        <button class="primary-btn theme-btn"><a href="../Vendors-List/vendor_page.html">Vendors List</a></button>
+    </section>
+
+    <main class="content">
+        <div class="left">
+            <div class="card">
+                <h2>Celebrate the New Arrival</h2>
+                <p>Host an unforgettable afternoon filled with joy, laughter, and beautiful memories. Our baby shower package is designed to handle every detail so the parents-to-be can simply enjoy the moment.</p>
+                <ul class="features-list">
+                    <li>🧸 Custom Theme Decoration</li>
+                    <li>🧁 Gourmet Dessert Buffet</li>
+                    <li>📸 Professional Photography Session</li>
+                    <li>🎁 Organized Games & Activities</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Activities & Sub-Events</h2>
+                <div class="sub-events-grid">
+                    <div class="sub-event-item">
+                        <span class="emoji">👶</span>
+                        <div>
+                            <strong>Gender Reveal</strong>
+                            <p>An optional countdown with biodegradable blue or gold confetti.</p>
+                        </div>
+                    </div>
+                    <div class="sub-event-item">
+                        <span class="emoji">🎨</span>
+                        <div>
+                            <strong>Onesie Painting</strong>
+                            <p>A creative station where guests design custom baby clothes.</p>
+                        </div>
+                    </div>
+                    <div class="sub-event-item">
+                        <span class="emoji">🍰</span>
+                        <div>
+                            <strong>Cake Cutting</strong>
+                            <p>A centerpiece moment featuring our artisanal nursery-themed cake.</p>
+                        </div>
+                    </div>
+                    <div class="sub-event-item">
+                        <span class="emoji">📸</span>
+                        <div>
+                            <strong>Photo Booth</strong>
+                            <p>Fun props and a blue floral backdrop for the perfect shots.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="card pricing-card">
+                <h2>Package Pricing</h2>
+                <div class="price-range">₹15,000 – ₹45,000</div>
+                <p class="small-text">Includes venue rental and catering for 30 guests.</p>
+                <button class="primary-btn theme-btn full-width">Check Availability</button>
+            </div>
+
+            <div class="card speaker-card">
+                <h3>Lead Decorator</h3>
+                <div class="mini-profile">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1887&auto=format&fit=crop" alt="Decorator" style="width:50px; height:50px; border-radius:50%; object-fit:cover; margin-bottom:10px;">
+                    <br>
+                    <strong>Marcus Blue</strong>
+                    <p>Premier Event Designer</p>
+                </div>
+                <a href="#" class="view-link">View portfolio</a>
+            </div>
+        </div>
+    </main>
+
+  <footer>
+    <div class="footer-col">
+        <h4 class="act"><i class="fa-solid fa-location-dot"></i> Address</h4>
+        <p>
+            <b>CMR College</b><br>  
+            Medchal District<br>
+            Pin-code: 501401<br>
+            Telangana, India
+        </p>
+        <a href="https://maps.google.com" target="_blank" class="map-link">
+            Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Explore</h4>
+        <ul class="footer-links">
+            <li><a href="../Services/services_page.html">Our Services</a></li>
+            <li><a href="../Gallery/gallery_page.html">Event Gallery</a></li>
+            <li><a href="../About/about_page.html">About Us</a></li>
+            <li><a href="../Contact/contact_page.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col end">
+        <h4 class="act">Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 09343489432</p>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 9999999999</p>
+        <p><i class="fa-solid fa-envelope"></i> info@eventnest.com</p>
+        
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+        </div>
+    </div>
+
+    <div class="footer-col" id="last">
+        <h4 class="act">Follow Us</h4>
+        <div class="social-icons">
+            <a href="https://www.facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.github.com"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        
+        <p class="copyright">©2035 by Event Nest. <br> Powered and secured by FireWall</p>
+        
+        <button id="down">
+            <a href="../Services/services_page.html" id="no">BOOK NOW</a>
+        </button>
+    </div>
+  </footer>
+
+    <script src="./baby_script.js"></script>
+</body>
+</html>

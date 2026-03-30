@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings | Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-info">
+          <div class="user-icon" style="background: #e74c3c; color: white;">🛡️</div>
+          <div class="user-text">
+            <strong>Administrator</strong> <br>
+            <span>System Owner</span>
+          </div>
+        </div>
+        <span class="close-btn" onclick="closeSidebar()">✖</span>
+      </div>
+
+      <div class="sidebar-content">
+        <h4>Management</h4>
+        <a href="../admin_dashboard/index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="../user_page/user.html"><i class="fa-solid fa-users"></i> Manage Users</a>
+        <a href="../vendormanagement_page/vendormanagement.html"><i class="fa-solid fa-store"></i> Manage Vendors</a>
+        <a href="../booking_page/booking.html"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+
+        <h4>Analytics & Finance</h4>
+        <a href="../revenue_page/revenue.html"><i class="fa-solid fa-chart-line"></i> Revenue Reports</a>
+        <!-- <a href="#"><i class="fa-solid fa-file-invoice-dollar"></i> Payouts</a> -->
+
+        <h4>System</h4>
+        <a href="./setting_page/settings.html" class="active-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="../../event-nest/Signup/signup.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </div>
+    </div>
+    <div class="logo">
+        <img src="https://eventnestcarmel.com/wp-content/uploads/2025/05/logo-black-1536x648.png" alt="Logo" width="150px">
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search settings...">
+    </div>
+
+    <nav class="desktop-nav">
+      <a href="../admin_dashboard/index.html" class="option">Dashboard</a>
+      <a href="../vendormanagement_page/vendormanagement.html" class="option">Vendors</a>
+      <a href="../user_page/user.html" class="option">Users</a>
+      <a href="../booking_page/booking.html" class="option">booking</a>
+    </nav>
+    
+    <div class="auth">
+      <button class="register" style="background-color: #333;"><i class="fa-solid fa-shield-halved"></i> Admin Panel</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+      
+      <div class="admin-header">
+          <div>
+              <h1>Settings</h1>
+              <p>Manage your profile, security preferences, and website configurations.</p>
+          </div>
+          <div class="action-buttons">
+              <button class="glass-btn" onclick="resetForm()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+              <button class="glass-btn primary" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+          </div>
+      </div>
+
+      <div class="settings-grid">
+          
+          <div class="left-column">
+              
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-user-gear"></i> Profile Settings</h2>
+                  </div>
+                  <div class="profile-upload-section">
+                      <div class="profile-preview">
+                          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop" id="adminAvatar" alt="Admin">
+                          <button class="camera-btn"><i class="fa-solid fa-camera"></i></button>
+                      </div>
+                      <div class="upload-text">
+                          <strong>Admin Avatar</strong>
+                          <p>Allowed: JPG, PNG. Max size of 800K</p>
+                      </div>
+                  </div>
+                  <form class="settings-form">
+                      <div class="form-group">
+                          <label>Full Name</label>
+                          <input type="text" value="Super Admin" class="form-input">
+                      </div>
+                      <div class="form-group">
+                          <label>Email Address</label>
+                          <input type="email" value="admin@eventnest.com" class="form-input">
+                      </div>
+                      <div class="form-group">
+                          <label>Role</label>
+                          <input type="text" value="Super Administrator" class="form-input" disabled style="background:#f1f5f9; cursor: not-allowed;">
+                      </div>
+                  </form>
+              </div>
+
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-shield-halved"></i> Security</h2>
+                  </div>
+                  <form class="settings-form">
+                      <div class="form-group">
+                          <label>Current Password</label>
+                          <input type="password" placeholder="••••••••" class="form-input">
+                      </div>
+                      <div class="form-row">
+                          <div class="form-group">
+                              <label>New Password</label>
+                              <input type="password" placeholder="New password" class="form-input">
+                          </div>
+                          <div class="form-group">
+                              <label>Confirm Password</label>
+                              <input type="password" placeholder="Confirm password" class="form-input">
+                          </div>
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>Two-Factor Authentication</strong>
+                              <p>Secure your account with 2FA.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox" checked>
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                  </form>
+              </div>
+
+          </div>
+
+          <div class="right-column">
+              
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-bell"></i> Notifications</h2>
+                  </div>
+                  <div class="toggle-list">
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>New Booking Alerts</strong>
+                              <p>Get emailed when a new booking is made.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox" checked>
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>Vendor Registration</strong>
+                              <p>Notify when a new vendor signs up.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox" checked>
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                      <div class="toggle-group">
+                          <div class="toggle-text">
+                              <strong>System Updates</strong>
+                              <p>Receive weekly system performance reports.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox">
+                              <span class="slider round"></span>
+                          </label>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="card settings-card">
+                  <div class="card-header">
+                      <h2><i class="fa-solid fa-globe"></i> Website Configuration</h2>
+                  </div>
+                  <form class="settings-form">
+                      <div class="form-group">
+                          <label>Site Name</label>
+                          <input type="text" value="Event Nest" class="form-input">
+                      </div>
+                      <div class="form-group">
+                          <label>Support Contact Phone</label>
+                          <input type="text" value="+123 456 7890" class="form-input">
+                      </div>
+                      <div class="toggle-group danger-zone">
+                          <div class="toggle-text">
+                              <strong>Maintenance Mode</strong>
+                              <p class="text-red">Disable site access for users.</p>
+                          </div>
+                          <label class="switch">
+                              <input type="checkbox">
+                              <span class="slider round red"></span>
+                          </label>
+                      </div>
+                  </form>
+              </div>
+
+          </div>
+
+      </div>
+
+  </main>
+
+ <footer>
+        <div class="footer-col">
+            CMR college <br>  
+            Kandlakoya<br>
+            Medchel Telangana
+        </div>
+        <div class="footer-col end">
+            Tel: 08965436 <br>
+            Ph.no:91 8976564390<br>
+            info@eventnest.com
+        </div>
+        <div class="footer-col end">
+            ©2035 by EventNest. <br>
+            Powered and secured by FireWall
+        </div>
+        <div class="footer-col" id="last">
+            <div class="social-icons">
+                <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.github.com"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+            </div> 
+            <br>
+            <button id="down"><a href="../booking_page/booking.html" id="no"</a>Bookings</button>
+        </div>
+    </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>

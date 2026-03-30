@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+/* ================= NAV & SIDEBAR ================= */
+.menu-btn { font-size: 24px; background: none; border: none; cursor: pointer; }
+#overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 1001; backdrop-filter: blur(2px); }
+#sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: #ffffff; box-shadow: 2px 0 10px rgba(0,0,0,0.2); transition: left 0.3s ease; z-index: 1002; overflow-y: auto; }
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #232f3e; color: white; }
+.user-info { display: flex; align-items: center; gap: 10px; }
+.user-icon { width: 40px; height: 40px; background: white; color: #232f3e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.user-text span { font-size: 12px; color: #ccc; }
+.close-btn { cursor: pointer; font-size: 18px; }
+.sidebar-content { padding: 15px; }
+.sidebar-content h4 { margin: 15px 0 8px; color: #333; }
+.sidebar-content a { display: block; padding: 8px 0; text-decoration: none; color: #444; border-bottom: 1px solid #eee; }
+.sidebar-content a:hover { color: #2196f3; }
+
+.navbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 15px 20px; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.logo img { height: 60px; width: auto; }
+.search-box { position: relative; }
+.search-box input { padding: 8px 14px; padding-left: 35px; border-radius: 20px; border: 1px solid #ccc; width: 250px; outline: none; transition: border-color 0.3s; }
+.search-box input:focus { border-color: #2196f3; }
+.search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #888; }
+nav a { margin: 0 10px; text-decoration: none; color: #333; font-weight: 500; padding: 5px; }
+nav a:hover { color: #2196f3; }
+.auth button { padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer; }
+.login { background: #e0e0e0; } 
+.login a { text-decoration: none; color: black; }
+.register { background: #2196f3; color: white; margin-left: 6px; }
+.register a { text-decoration: none; color: white; }
+
+/* ================= VENDOR PAGE SPECIFIC ================= */
+.hero-small {
+    background: linear-gradient(rgba(68, 185, 240, 0.6), rgba(196, 233, 252, 0.6)), url('https://media.istockphoto.com/id/1190043570/photo/happy-wedding-photography-of-bride-and-groom-at-wedding-ceremony-wedding-tradition-of.jpg?s=612x612&w=0&k=20&c=nO5XgDJKQYl-t8_LdsJ9lO1iNqY_L9G7e7QvQxG7yxc=');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+}
+
+.vendor-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* VENDOR CARD STYLING */
+.vendor-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+
+.vendor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.card-category {
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.card-rating {
+    color: #ffc107;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.view-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.view-btn:hover {
+    background-color: #1976d2;
+}
+
+/* ================= MODAL / CUSTOMIZATION CARD ================= */
+.modal-wrapper {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: white;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    animation: slideDown 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.modal-header {
+    background: #232f3e;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.modal-header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.instruction {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Service Item Checkbox Styling */
+.services-list {
+    margin-bottom: 20px;
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+.service-item:hover {
+    background-color: #f9f9f9;
+}
+
+.service-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.service-price {
+    font-weight: 600;
+    color: #555;
+}
+
+/* Custom Checkbox */
+.service-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #2196f3;
+}
+
+.pricing-summary {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1565c0;
+    margin-bottom: 20px;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: goldenrod;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background-color: #d4a017;
+}
+
+/* ================= FOOTER ================= */
+footer { background-color: #2196f3; color: white; display: grid; grid-template-columns: 1.2fr 1fr 1.2fr 1.5fr; gap: 30px; padding: 70px 60px 40px 60px; margin-top: 50px; }
+.act { color: goldenrod; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; }
+.end { border-left: 1px solid rgba(255,255,255,0.3); padding-left: 30px; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a, .map-link, .legal-links a { color: white; text-decoration: none; font-size: 14px; transition: 0.3s; }
+.footer-links a:hover { color: goldenrod; transform: translateX(5px); display: inline-block; }
+.social-icons { display: flex; gap: 15px; margin-bottom: 20px; }
+.social-icons a { width: 35px; height: 35px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; text-decoration: none; }
+.social-icons a:hover { background: goldenrod; }
+#down { background: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+#down #no { text-decoration: none; color: #2196f3; font-weight: 700; }
+#down:hover { background: goldenrod; }
+#down:hover #no { color: white; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    footer { grid-template-columns: 1fr 1fr; }
+    .end { border: none; padding-left: 0; }
+}
+@media (max-width: 768px) {
+    /* .navbar { justify-content: center; } */
+    .search-box { width: 100%; margin: 10px 0; text-align: center; }
+    .auth { width: 100%; margin-top: 10px; text-align: center; }
+    footer { grid-template-columns: 1fr; text-align: center; }
+    .social-icons { justify-content: center; }
+}
